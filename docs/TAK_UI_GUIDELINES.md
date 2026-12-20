@@ -1,13 +1,13 @@
 # TAK Community UI Guidelines
 
-**Status:** Draft v0.1 · **Owners:** Community UI Working Group · **Applies to:** ATAK plugins, WinTAK plugins, iTAK extensions, WebTAK/browser tools, and standalone companion apps
+**Status:** Draft v0.1 · **Maintained by:** the community (see section 12) · **Applies to:** ATAK plugins, WinTAK plugins, iTAK extensions, WebTAK/browser tools, and standalone companion apps
 
 This document defines one shared look and feel for the apps our community builds around TAK. Each app keeps its own purpose. The goal is that an operator who knows the core TAK client, or any one of our apps, can pick up another under stress, at night, with gloves on, and not have to learn a new visual language.
 
 > **How to use this document**
-> - **Building a new app:** read sections 1–4, then use the tokens in section 5 and the components in section 8.
-> - **Reviewing a PR:** use the checklist in section 14.
-> - **Proposing a change:** follow the process in section 13. Don't fork the tokens.
+> - **Building a new app:** read sections 1–3, then use the tokens in section 4 and the components in section 7.
+> - **Reviewing a PR:** use the checklist in section 13.
+> - **Proposing a change:** follow section 12. Don't fork the tokens.
 
 ---
 
@@ -16,19 +16,18 @@ This document defines one shared look and feel for the apps our community builds
 1. [Why consistency matters here](#1-why-consistency-matters-here)
 2. [How we stay consistent](#2-how-we-stay-consistent)
 3. [Design principles](#3-design-principles)
-4. [Conformance levels](#4-conformance-levels)
-5. [Design tokens](#5-design-tokens)
-6. [Themes: Day, Night, NVG](#6-themes-day-night-nvg)
-7. [Layout and the map-first shell](#7-layout-and-the-map-first-shell)
-8. [Components](#8-components)
-9. [Iconography and symbology](#9-iconography-and-symbology)
-10. [Data formatting](#10-data-formatting)
-11. [Interaction, input and field conditions](#11-interaction-input-and-field-conditions)
-12. [Writing and terminology](#12-writing-and-terminology)
-13. [Governance and change process](#13-governance-and-change-process)
-14. [Review checklist](#14-review-checklist)
-15. [Platform notes](#15-platform-notes)
-16. [Appendix: token files](#appendix-a-token-files)
+4. [Design tokens](#4-design-tokens)
+5. [Themes: Day, Night, NVG](#5-themes-day-night-nvg)
+6. [Layout and the map-first shell](#6-layout-and-the-map-first-shell)
+7. [Components](#7-components)
+8. [Iconography and symbology](#8-iconography-and-symbology)
+9. [Data formatting](#9-data-formatting)
+10. [Interaction, input and field conditions](#10-interaction-input-and-field-conditions)
+11. [Writing and terminology](#11-writing-and-terminology)
+12. [How to suggest a change](#12-how-to-suggest-a-change)
+13. [Review checklist](#13-review-checklist)
+14. [Platform notes](#14-platform-notes)
+15. [Appendix: token files](#appendix-a-token-files)
 
 ---
 
@@ -47,15 +46,14 @@ TAK apps are used during real operations. A mismatched UI costs more than looks:
 
 ## 2. How we stay consistent
 
-You can't get consistency from a document alone. We use five mechanisms together:
+You can't get consistency from a document alone. We use four mechanisms together:
 
 | # | Mechanism | What it is | Why it works |
 |---|-----------|------------|--------------|
 | 1 | **One token source** | A single `tak-ui-tokens` package (JSON) that generates Android XML, CSS variables, C#/XAML resources and Swift constants | Apps consume values instead of retyping them, so a change is made in one place |
 | 2 | **Shared component kits** | Thin per-platform libraries (`tak-ui-android`, `tak-ui-web`, `tak-ui-wpf`, `tak-ui-ios`) built only on the tokens | Teams reuse a reviewed button rather than reinventing it |
 | 3 | **Reference app** | A small "kitchen sink" app per platform showing every component in all three themes | Gives designers, developers and reviewers one place to check against |
-| 4 | **Conformance levels** | Bronze / Silver / Gold (section 4) | Teams can adopt in steps, and users know what to expect |
-| 5 | **Review checklist + CI lint** | The section 14 checklist in PR templates, plus lint rules that flag hard-coded colors and sizes | Catches drift before release |
+| 4 | **Review checklist + CI lint** | The section 13 checklist in PR templates, plus lint rules that flag hard-coded colors and sizes | Catches drift before release |
 
 ### Recommended repository layout
 
@@ -93,28 +91,16 @@ tak-ui/
 4. **Dark by default.** Design for night first. Day mode is a variant of night, not the other way round.
 5. **Big, forgiving targets.** Assume gloves, vibration, rain and a moving vehicle.
 6. **Degrade gracefully.** Show stale data, lost connections and partial results clearly. Never show a blank screen.
-7. **Familiar beats novel.** If the core client already has a pattern, copy it. Only invent a pattern when nothing fits, and then propose it upstream (section 13).
+7. **Familiar beats novel.** If the core client already has a pattern, copy it. Only invent a pattern when nothing fits, and then propose it (section 12).
 8. **Respect the operator's attention.** No unnecessary animations, sounds or pop-ups. Interrupt only for things that need action.
 
 ---
 
-## 4. Conformance levels
-
-| Level | Requirements | Typical use |
-|-------|--------------|-------------|
-| 🥉 **Bronze** | Uses the color tokens; supports Night mode; never uses affiliation colors outside symbology; touch targets ≥ 48 dp | Prototypes, internal tools |
-| 🥈 **Silver** | Bronze, plus: uses the shared component kit; type scale; standard panel layout; coordinate and time formats from section 10; passes contrast checks | Fielded plugins |
-| 🥇 **Gold** | Silver, plus: NVG mode; glove mode; full keyboard/D-pad navigation; offline/stale states for every data view; reference-app parity screenshots; localization-ready strings | Flagship or widely distributed apps |
-
-Put your app's level in its README with a badge, e.g. `TAK-UI: Silver (tokens v1.2)`.
-
----
-
-## 5. Design tokens
+## 4. Design tokens
 
 Tokens are named design decisions. Use the **semantic** names (e.g. `color.surface.raised`) in app code, never the raw palette names (e.g. `gray.800`). That way the same code works in every theme.
 
-### 5.1 Color: semantic roles
+### 4.1 Color: semantic roles
 
 | Token | Purpose |
 |-------|---------|
@@ -134,7 +120,7 @@ Tokens are named design decisions. Use the **semantic** names (e.g. `color.surfa
 | `color.status.alert` | Failure, emergency, destructive actions |
 | `color.status.info` | Neutral notices |
 
-### 5.2 Reserved colors: affiliation (do not repurpose)
+### 4.2 Reserved colors: affiliation (do not repurpose)
 
 These belong to the map symbology (MIL-STD-2525 / APP-6) and are **reserved**. Don't use them for buttons, branding, charts or status. The values below are the common 2525 fill colors; check them against the symbology edition and renderer your community targets, and use the renderer's output for anything drawn on the map.
 
@@ -147,7 +133,7 @@ These belong to the map symbology (MIL-STD-2525 / APP-6) and are **reserved**. D
 
 > **Why it matters:** `color.status.alert` is deliberately a *different* red from `affiliation.hostile`, and the accent color is not friendly blue. Operators must never have to wonder whether something red is an enemy or an error.
 
-### 5.3 Typography
+### 4.3 Typography
 
 | Token | Size (sp/px) | Line height | Weight | Use |
 |-------|--------------|-------------|--------|-----|
@@ -164,7 +150,7 @@ These belong to the map symbology (MIL-STD-2525 / APP-6) and are **reserved**. D
 - **Respect system font scaling.** Layouts must survive 130% without clipping.
 - Use **tabular (fixed-width) numerals** in any value that updates live, so it doesn't jitter.
 
-### 5.4 Spacing, size and shape
+### 4.4 Spacing, size and shape
 
 | Token | Value | Notes |
 |-------|-------|-------|
@@ -182,24 +168,24 @@ These belong to the map symbology (MIL-STD-2525 / APP-6) and are **reserved**. D
 | `radius.lg` | 12 | Panels, sheets |
 | `border.width` | 1 | 2 for focus rings |
 
-### 5.5 Elevation and motion
+### 4.5 Elevation and motion
 
 - **Elevation:** at most three levels (base, raised, overlay). In Night and NVG modes, show elevation by changing surface color, not with shadows, which are invisible in the dark.
 - **Motion:** `motion.fast` 120 ms, `motion.base` 200 ms, standard ease-out. Panels slide; nothing bounces. Honor the OS "reduce motion" setting and **turn all non-essential motion off in NVG mode**.
 
 ---
 
-## 6. Themes: Day, Night, NVG
+## 5. Themes: Day, Night, NVG
 
-Every Silver or Gold app ships all required themes and follows the host client's current mode. Never make the user switch modes separately in each app.
+Every app ships Night and Day, should ship NVG, and follows the host client's current mode. Never make the user switch modes separately in each app.
 
 | Theme | When | Characteristics |
 |-------|------|-----------------|
 | **Night (default)** | General use, low light | Dark neutral surfaces, muted accent, text ≥ 4.5:1 contrast without glare |
 | **Day** | Bright sunlight | Light or high-contrast surfaces, bolder borders, contrast ≥ 7:1 for primary text |
-| **NVG / Red-light** (Gold) | Night-vision devices, light discipline | Near-black background; content in one dim hue (deep red or green to match unit SOP); no white; no gradients or animation; brightness capped |
+| **NVG / Red-light** (recommended) | Night-vision devices, light discipline | Near-black background; content in one dim hue (deep red or green to match unit SOP); no white; no gradients or animation; brightness capped |
 
-### 6.1 Reference palette (starting point)
+### 5.1 Reference palette (starting point)
 
 Tune these to match the core client you ship alongside. Only the *roles* are fixed.
 
@@ -219,9 +205,9 @@ Tune these to match the core client you ship alongside. Only the *roles* are fix
 
 ---
 
-## 7. Layout and the map-first shell
+## 6. Layout and the map-first shell
 
-### 7.1 Regions
+### 6.1 Regions
 
 ```
 ┌──────────────────────────────────────────────┬──────────────────┐
@@ -244,7 +230,7 @@ Tune these to match the core client you ship alongside. Only the *roles* are fix
 - **HUD overlays** (readouts drawn over the map) go at the top-leading corner, sit on `color.bg.map-overlay`, and never cover the host client's own controls.
 - **Never** draw over the host's toolbar, compass, scale bar or self-marker.
 
-### 7.2 Breakpoints
+### 6.2 Breakpoints
 
 | Name | Width | Panel behavior |
 |------|-------|----------------|
@@ -254,7 +240,7 @@ Tune these to match the core client you ship alongside. Only the *roles* are fix
 
 ---
 
-## 8. Components
+## 7. Components
 
 Use the shared kit. If it lacks something, build it from tokens and propose it upstream.
 
@@ -282,7 +268,7 @@ Every interactive component must define: **default, pressed, focused, selected, 
 
 ---
 
-## 9. Iconography and symbology
+## 8. Iconography and symbology
 
 - **Style:** outlined, 2 px stroke at 24 px, rounded joins, on a 24 × 24 grid with 2 px padding. Filled variants only to show "selected/active".
 - **Source:** the shared `icons/` set first. If you add an icon, submit the SVG upstream.
@@ -292,7 +278,7 @@ Every interactive component must define: **default, pressed, focused, selected, 
 
 ---
 
-## 10. Data formatting
+## 9. Data formatting
 
 Formatting must be identical across apps. Operators read these values aloud over the radio.
 
@@ -316,12 +302,12 @@ Formatting must be identical across apps. Operators read these values aloud over
 
 ---
 
-## 11. Interaction, input and field conditions
+## 10. Interaction, input and field conditions
 
-- **Targets:** 48 dp minimum, and 8 dp between targets. **Glove mode** (Gold) raises targets to 64 dp and turns off small swipe-only gestures.
+- **Targets:** 48 dp minimum, and 8 dp between targets. **Glove mode** (recommended) raises targets to 64 dp and turns off small swipe-only gestures.
 - **Gestures:** don't take over pan, pinch or long-press on the map. Those belong to the host.
 - **Confirmation:** use hold-to-confirm (≈ 1 s with a progress ring) for irreversible field actions such as delete, wipe, or send emergency. Offer Undo where you can instead of asking for confirmation.
-- **Hardware keys and D-pad:** every action is reachable without touch (Gold). Focus order follows reading order.
+- **Hardware keys and D-pad:** every action should be reachable without touch. Focus order follows reading order.
 - **Sound and haptics:** off by default except for alerts, and always follow the host's quiet or light-discipline settings.
 - **Offline first:** every network-backed view has loading, offline (cached + age) and error states. Queue outgoing actions and say so ("Will send when connected").
 - **Battery:** no continuous animation; throttle redraws of live data to the rate a person can actually read (≈ 1 Hz for most readouts).
@@ -329,7 +315,7 @@ Formatting must be identical across apps. Operators read these values aloud over
 
 ---
 
-## 12. Writing and terminology
+## 11. Writing and terminology
 
 - **Short and direct.** Use imperatives on buttons: "Send", "Add marker", "Start route". Never "OK" when a verb fits.
 - **Sentence case** everywhere except proper nouns and standard acronyms.
@@ -341,34 +327,39 @@ Formatting must be identical across apps. Operators read these values aloud over
 
 ---
 
-## 13. Governance and change process
+## 12. How to suggest a change
 
-1. **Working group.** A few maintainers drawn from several app teams own `tak-ui`. No single app controls it.
-2. **Versioning.** Tokens and kits use semantic versioning.
+The guide belongs to everyone who builds or uses these apps. Changes should come from what works and what doesn't in the field.
+
+1. **Say what's wrong.** If you build apps, open a GitHub issue. If you use the apps in the field and don't use GitHub, use the feedback form or email listed in the README. Say what you saw, where (which app, which theme, what conditions), and what would have worked better.
+2. **Propose the fix.** Builders turn issues into pull requests against the guide or the tokens. Include screenshots in Day, Night and NVG.
+3. **Get two approvals.** Two Builders from different teams approve, so no single app controls the guide.
+4. **Field feedback for safety rules.** For changes to affiliation colors, the NVG theme, touch target sizes, destructive-action confirmation, or coordinate and time formats, look for input from someone who has used the apps in the field before merging.
+5. **Keep it safe to share.** This repo is public. Don't post operational details, locations, names, or screenshots of real maps. Recreate the problem with dummy data.
+6. **Follow the core client, or say why not.** Stay consistent with the core TAK client by default. If field experience shows a core client pattern causes real problems, the guide may differ: write down why in the change, and report the problem to the core client's maintainers.
+7. **Version the tokens.** Tokens and kits use semantic versioning so every build can pin the same version.
    - *Patch:* value tweak with no change in meaning (e.g. slightly adjusted gray).
    - *Minor:* new token or component.
-   - *Major:* renamed or removed token, changed semantics. Needs a migration note.
-3. **Proposals (UI RFC).** Open an issue with: the problem, screenshots in all three themes, which apps need it, and whether the core client already has a pattern for it. Two maintainers from different teams approve.
-4. **Exceptions.** An app may diverge only with a written note in its README explaining why. Exceptions are reviewed every release.
-5. **Release cadence.** Tokens and kits release on a fixed schedule (e.g. quarterly) so apps can plan their upgrades. Urgent accessibility or safety fixes may go out at any time.
-6. **Keep up with upstream.** When the core TAK client changes a convention, the working group opens a tracking issue within one release cycle.
+   - *Major:* renamed or removed token, or changed meaning. Needs a migration note.
+
+An individual app that needs to depart from the guide notes why in its own README.
 
 ---
 
-## 14. Review checklist
+## 13. Review checklist
 
 Copy this into your PR template.
 
 ```markdown
-### TAK-UI conformance
+### TAK-UI check
 - [ ] No hard-coded colors, sizes or fonts (tokens only)
 - [ ] Affiliation colors appear only in symbology
-- [ ] Checked in Night, Day (and NVG if Gold) — screenshots attached
+- [ ] Checked in Night, Day and NVG — screenshots attached
 - [ ] Follows host theme/mode automatically
 - [ ] Touch targets ≥ 48 dp (64 dp in glove mode)
 - [ ] Color is never the only signal (icon/label present)
 - [ ] Text contrast ≥ 4.5:1 (≥ 7:1 primary text in Day)
-- [ ] Coordinates, time, units follow section 10 and read host settings
+- [ ] Coordinates, time, units follow section 9 and read host settings
 - [ ] Panel header layout: title leading, close trailing
 - [ ] Loading, empty, offline/stale and error states implemented
 - [ ] Destructive actions use confirm or undo
@@ -385,7 +376,7 @@ Copy this into your PR template.
 
 ---
 
-## 15. Platform notes
+## 14. Platform notes
 
 | Platform | Notes |
 |----------|-------|
@@ -523,4 +514,4 @@ Copy this into your PR template.
 
 ---
 
-*TAK and related product names are used here only to describe compatibility. This is a community guideline and is not an official TAK Product Center publication. When this document and the core client's own guidance disagree, the core client wins. Open an issue so we can bring this document in line.*
+*TAK and related product names are used here only to describe compatibility. This is a community guideline and is not an official TAK Product Center publication. Where this guide differs from the core client's own guidance, the reason is recorded with the change that made the difference (see section 12). If you find a difference with no reason given, open an issue.*
